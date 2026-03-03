@@ -5,16 +5,16 @@ import java.io.Serializable;
 public class Response implements Serializable {
 
     private ResponseStatus status;
-    private Object response;
-    private String message;
-
-    public Response(String message, Object response, ResponseStatus status) {
-        this.message = message;
-        this.response = response;
-        this.status = status;
-    }
+    private Object result;
+    private Exception exception;
 
     public Response() {
+    }
+
+    public Response(ResponseStatus status, Object result, Exception exception) {
+        this.status = status;
+        this.result = result;
+        this.exception = exception;
     }
 
     public ResponseStatus getStatus() {
@@ -26,18 +26,19 @@ public class Response implements Serializable {
     }
 
     public Object getResponse() {
-        return response;
+        return result;
     }
 
-    public void setResponse(Object response) {
-        this.response = response;
+    public void setResponse(Object result) {
+        this.result = result;
     }
 
-    public String getMessage() {
-        return message;
+    public Exception getException() {
+        return exception;
     }
 
-    public void setMessage(String message) {
-        this.message = message;
+    public void setException(Exception exception) {
+        this.exception = exception;
     }
+
 }

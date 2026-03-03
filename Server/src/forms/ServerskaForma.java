@@ -4,6 +4,8 @@
  */
 package forms;
 
+import server.Server;
+
 /**
  *
  * @author Ognjen
@@ -15,6 +17,8 @@ public class ServerskaForma extends javax.swing.JFrame {
      */
     public ServerskaForma() {
         initComponents();
+        Server server = new Server();
+        server.start();
     }
 
     /**

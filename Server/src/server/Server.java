@@ -32,6 +32,7 @@ public class Server extends Thread {
 
         try {
             serverSoket = new ServerSocket(9000);
+            System.out.println("Server je pokrenut");
             while (!kraj) {
                 Socket socket = serverSoket.accept();
                 System.out.println("Klijent je povezan");
