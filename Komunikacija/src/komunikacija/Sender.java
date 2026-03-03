@@ -7,19 +7,18 @@ import java.net.Socket;
 
 public class Sender implements Serializable {
 
-    private Socket socket;
+    private final Socket socket;
+    private ObjectOutputStream out;
 
     public Sender(Socket socket) {
         this.socket = socket;
     }
 
-    public void send(Object obj) throws IOException {
-        try {
-            ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
-            out.writeObject(obj);
-            out.flush();
-        } catch (IOException ex) {
-            ex.printStackTrace();
+    public synchronized void send(Object obj) throws IOException {
+        if (out == null) {
+            out = new ObjectOutputStream(socket.getOutputStream());
         }
+        out.writeObject(obj);
+        out.flush();
     }
 }

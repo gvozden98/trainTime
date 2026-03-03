@@ -40,11 +40,6 @@ public class MainCordinator {
         this.ulogovan = ulogovan;
     }
 
-    public void otvoriGlavnuFormu() {
-        glavnaFormaController = new GlavnaFormaController(new GlavnaForma());
-        glavnaFormaController.otvori();
-    }
-
     public GlavnaFormaController getGlavnaFormaController() {
         return glavnaFormaController;
     }
@@ -56,5 +51,10 @@ public class MainCordinator {
     public void otvoriLoginFormu() {
         loginController = new LoginController(new LoginDialog(null, true));
         loginController.otvori();
+    }
+
+    public void otvoriGlavnuFormu() {
+        glavnaFormaController = new GlavnaFormaController(new GlavnaForma());
+        glavnaFormaController.otvoriGlavnuFormu();
     }
 }

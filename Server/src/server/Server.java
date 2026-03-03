@@ -4,11 +4,10 @@
  */
 package server;
 
-import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import thread.ClientThread;
 
 /**
@@ -17,47 +16,74 @@ import thread.ClientThread;
  */
 public class Server extends Thread {
 
-    boolean kraj = false;
-    ServerSocket serverSoket;
+    private volatile boolean running = false;
+    private ServerSocket serverSocket;
 
-    List<ClientThread> klijenti;
+    private List<ClientThread> klijenti = new CopyOnWriteArrayList<>();
+    private List<ClientThread> onlineKlijenti = new CopyOnWriteArrayList<>();
 
     public Server() {
-
-        klijenti = new ArrayList<>();
     }
 
     @Override
     public void run() {
-
+        running = true;
         try {
-            serverSoket = new ServerSocket(9000);
+            serverSocket = new ServerSocket(9000);
             System.out.println("Server je pokrenut");
-            while (!kraj) {
-                Socket socket = serverSoket.accept();
+            while (running) {
+                Socket socket = serverSocket.accept();
                 System.out.println("Klijent je povezan");
 
-                ClientThread clientThread = new ClientThread(socket);
+                ClientThread clientThread = new ClientThread(socket, this);
 
                 klijenti.add(clientThread);
                 clientThread.start();
             }
-        } catch (IOException ex) {
-            System.out.println("Greska pri pokretanju servera!");
+        } catch (Exception e) {
+            if (running) {
+                System.out.println(e.getMessage());
+                e.printStackTrace();
+            }
+        } finally {
+            stopServer();
         }
     }
 
-    public void zaustaviServer() {
-        kraj = true;
-        try {
+    public void stopServer() {
+        running = false;
 
-            for (ClientThread clientThread : klijenti) {
-                clientThread.stopRunning();
+        for (ClientThread clientThread : klijenti) {
+            clientThread.stopRunning();
+        }
+
+        if (serverSocket != null && !serverSocket.isClosed()) {
+            try {
+                serverSocket.close();
+            } catch (Exception ignored) {
             }
-            serverSoket.close();
-        } catch (IOException ex) {
-            System.out.println("Greska pri pri zaustavljanju" + ex.getMessage());
-            ex.printStackTrace();
+        }
+    }
+
+    public synchronized void handleLogin(ClientThread ct, String korisnik) throws Exception {
+        for (ClientThread clientThread : onlineKlijenti) {
+            String trenutnoUlogovan = clientThread.getTrenutniKorisnik();
+            if (clientThread != ct && trenutnoUlogovan != null && trenutnoUlogovan.equals(korisnik)) {
+                throw new Exception("Korisnik je vec ulogovan!");
+            }
+        }
+
+        if (!onlineKlijenti.contains(ct)) {
+            onlineKlijenti.add(ct);
+        }
+        ct.setTrenutniKorisnik(korisnik);
+    }
+
+    public void removeClient(ClientThread clientThread) {
+        klijenti.remove(clientThread);
+        onlineKlijenti.remove(clientThread);
+        if (clientThread.getTrenutniKorisnik() != null) {
+            System.out.println("Klijent odjavljen: " + clientThread.getTrenutniKorisnik());
         }
     }
 

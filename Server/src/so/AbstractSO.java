@@ -15,9 +15,12 @@ public abstract class AbstractSO {
 
     public void execute(Object object) throws Exception {
         try {
+            startTransaction();
             validate(object);
             executeOperation(object);
+            commitTransaction();
         } catch (Exception e) {
+            rollbackTransaction();
             System.out.println("Rollback izvrsen, greska " + e.getMessage());
             e.printStackTrace();
             throw e;

@@ -7,6 +7,8 @@ package controller;
 import cordinator.MainCordinator;
 import domain.Korisnik;
 import forme.GlavnaForma;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /**
  *
@@ -25,17 +27,18 @@ public class GlavnaFormaController {
         Korisnik ulogovan = MainCordinator.getInstance().getUlogovan();
         glavnaForma.setResizable(false);
         glavnaForma.setTitle("TrainTime");
+        glavnaForma.getImejLabel().setText(ulogovan.getIme());
+        glavnaForma.setVisible(true);
 
     }
 
     private void addActionListners() {
-        //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    public void otvori() {
-        if (glavnaForma != null) {
-            glavnaForma.setVisible(true);
-        }
+        glavnaForma.idiNaRezervacijuActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                glavnaForma.getjTabbedPane1().setSelectedIndex(2);
+            }
+        });
     }
 
 }

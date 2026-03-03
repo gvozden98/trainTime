@@ -15,8 +15,7 @@ public class DbRepositoryGeneric implements DbRepository<AbstractDomainObject> {
         String sql = "SELECT * FROM " + param.vratiNazivTabele() + dodajUslov(uslov);
 
         try (
-                Statement statement = getConnection().createStatement();
-                ResultSet rs = statement.executeQuery(sql)) {
+                Statement statement = getConnection().createStatement(); ResultSet rs = statement.executeQuery(sql)) {
             return param.vratiListu(rs);
         }
     }
@@ -63,11 +62,10 @@ public class DbRepositoryGeneric implements DbRepository<AbstractDomainObject> {
         String sql = "SELECT * FROM " + param.vratiNazivTabele() + dodajUslov(uslov);
 
         try (
-                Statement statement = getConnection().createStatement();
-                ResultSet rs = statement.executeQuery(sql)) {
+                Statement statement = getConnection().createStatement(); ResultSet rs = statement.executeQuery(sql)) {
             List<AbstractDomainObject> lista = param.vratiListu(rs);
             if (lista.isEmpty()) {
-                return null;
+                throw new Exception("Pogresni sifra ili email!");
             }
             return lista.get(0);
         }

@@ -5,8 +5,21 @@
         <group name="Ispiti2026">
             <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/so/AbstractSO.java</file>
             <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/thread/ClientThread.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/konfiguracija/properties.properties</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/repository/DbRepositoryGeneric.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/so/SONadjiTermine.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/repository/Repository.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/so/SONadjiTreninge.java</file>
             <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/server/Server.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/konfiguracija/Konfiguracija.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/repository/DbRepository.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/controller/ServerController.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/so/SOLogin.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/forms/ServerskaForma.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/so/SOUcitajListuTermina.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/repository/DbConnectionFactory.java</file>
             <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/main/Main.java</file>
+            <file>file:/C:/Users/Ognjen/Documents/Fakultet/PS/deveta_godina_faksa/PS_Vezbanje_Rokovi/Seminarski2026/Server/src/so/SOIzmeniTermin.java</file>
         </group>
     </open-files>
 </project-private>

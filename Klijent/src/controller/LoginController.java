@@ -31,15 +31,15 @@ public class LoginController {
                 k.setEmail(email);
                 k.setPassword(password);
                 Komunikacija.getInstance().connect();
-
-                Korisnik ulogovan = Komunikacija.getInstance().login(k);
-                if (ulogovan == null) {
-                    JOptionPane.showMessageDialog(loginDialog, "Email i sifra nisu ispravni!", "Grska", JOptionPane.ERROR_MESSAGE);
-                } else {
+                Korisnik ulogovan = new Korisnik();
+                try {
+                    ulogovan = Komunikacija.getInstance().login(k);
                     MainCordinator.getInstance().setUlogovan(ulogovan);
                     JOptionPane.showMessageDialog(loginDialog, "Uepsesno logovanje!", "Dobrodosli!", JOptionPane.INFORMATION_MESSAGE);
                     MainCordinator.getInstance().otvoriGlavnuFormu();
                     loginDialog.dispose();
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(loginDialog, ex.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
                 }
             }
         });

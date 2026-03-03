@@ -5,19 +5,17 @@ import java.net.Socket;
 
 public class Receiver {
 
-    private Socket socket;
+    private final Socket socket;
+    private ObjectInputStream in;
 
     public Receiver(Socket socket) {
         this.socket = socket;
     }
 
-    public Object receive() throws Exception {
-        try {
-            ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
-            return in.readObject();
-        } catch (Exception ex) {
-            ex.printStackTrace();
+    public synchronized Object receive() throws Exception {
+        if (in == null) {
+            in = new ObjectInputStream(socket.getInputStream());
         }
-        return null;
+        return in.readObject();
     }
 }

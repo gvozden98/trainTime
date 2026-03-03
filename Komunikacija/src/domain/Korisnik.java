@@ -1,6 +1,5 @@
 package domain;
 
-
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
@@ -122,4 +121,16 @@ public class Korisnik implements AbstractDomainObject {
     public String vratiVrednostiZaIzmenu() {
         return "ime='" + ime + "',prezime='" + prezime + "',email='" + email + "',lozinka_hash='" + password + "'";
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("id=").append(id);
+        sb.append(", ime=").append(ime);
+        sb.append(", prezime=").append(prezime);
+        sb.append(", email=").append(email);
+        sb.append(", ocena=").append(ocena);
+        return sb.toString();
+    }
+
 }
