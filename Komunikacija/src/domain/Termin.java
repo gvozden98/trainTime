@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -124,7 +125,7 @@ public class Termin implements AbstractDomainObject {
             int kapacitet = rs.getInt("kapacitet");
             Double cena = rs.getDouble("cena");
             String status = rs.getString("status_termina");
-            StatusTermina statusTermina = status != null ? StatusTermina.valueOf(status) : null;
+            StatusTermina statusTermina = mapirajStatus(status);
 
             Termin termin = new Termin(id, sportskiObjekat, trening, pocetak, kraj, kapacitet, cena, statusTermina);
             lista.add(termin);
@@ -149,11 +150,35 @@ public class Termin implements AbstractDomainObject {
 
     @Override
     public AbstractDomainObject vratiObjekatRS(ResultSet rs) throws Exception {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
     public String vratiVrednostiZaIzmenu() {
         return "sportski_objekat_id='" + sportskiObjekat.getId() + "',trening_id='" + trening.getId() + "',pocetak='" + pocetak + "',kraj='" + kraj + "',kapacitet='" + kapacitet + "',cena='" + cena + "',status_termina='" + statusTermina + "'";
+    }
+
+    @Override
+    public String toString() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+        DateTimeFormatter formatterMM = DateTimeFormatter.ofPattern("HH:mm");
+        String pocetakTekst = pocetak != null ? pocetak.format(formatter) : "-";
+        String krajTekst = kraj != null ? kraj.format(formatterMM) : "-";
+        return pocetakTekst + "  - " + krajTekst;
+    }
+
+    private StatusTermina mapirajStatus(String status) {
+        if (status == null) {
+            return null;
+        }
+
+        String normalizovan = status.trim().toUpperCase();
+        if ("ACTIVE".equals(normalizovan)) {
+            return StatusTermina.AKTIVAN;
+        }
+        if ("INACTIVE".equals(normalizovan)) {
+            return StatusTermina.NEAKTIVAN;
+        }
+        return StatusTermina.valueOf(normalizovan);
     }
 }

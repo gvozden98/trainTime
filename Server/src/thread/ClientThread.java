@@ -2,9 +2,16 @@ package thread;
 
 import controller.ServerController;
 import domain.Korisnik;
+import domain.Rezervacija;
+import domain.SportskiObjekat;
+import domain.Termin;
+import domain.Trening;
 import java.io.EOFException;
 import java.net.SocketException;
 import java.net.Socket;
+import java.util.List;
+import komunikacija.KreirajRezervacijuRequest;
+import komunikacija.KreirajRezervacijuResponse;
 import komunikacija.Receiver;
 import komunikacija.Request;
 import komunikacija.Response;
@@ -55,6 +62,36 @@ public class ClientThread extends Thread {
                             Korisnik kUlogovan = (Korisnik) request.getArgument();
                             response.setResponse(kUlogovan);
                             running = false;
+                            break;
+                        case GET_ALL_SPORTSKI_OBJEKTI:
+                            SportskiObjekat kriterijum = (SportskiObjekat) request.getArgument();
+                            List<SportskiObjekat> sportskiObjekti = ServerController.getInstance().nadjiSportskeObjekte(kriterijum);
+                            response.setResponse(sportskiObjekti);
+                            break;
+                        case GET_TRENINZI_ZA_OBJEKAT:
+                            SportskiObjekat sportskiObjekat = (SportskiObjekat) request.getArgument();
+                            List<Trening> treninzi = ServerController.getInstance().nadjiTreningeZaObjekat(sportskiObjekat);
+                            response.setResponse(treninzi);
+                            break;
+                        case GET_TERMINI_ZA_OBJEKAT_I_TRENING:
+                            Termin kriterijumTermina = (Termin) request.getArgument();
+                            List<Termin> termini = ServerController.getInstance().nadjiTermineZaObjekatITrening(kriterijumTermina);
+                            response.setResponse(termini);
+                            break;
+                        case KREIRAJ_REZERVACIJU:
+                            KreirajRezervacijuRequest rezervacijaRequest = (KreirajRezervacijuRequest) request.getArgument();
+                            KreirajRezervacijuResponse rezervacijaResponse = ServerController.getInstance().kreirajRezervaciju(rezervacijaRequest);
+                            response.setResponse(rezervacijaResponse);
+                            break;
+                        case GET_REZERVACIJE_ZA_KORISNIKA:
+                            Korisnik korisnik = (Korisnik) request.getArgument();
+                            List<Rezervacija> rezervacije = ServerController.getInstance().nadjiRezervacijeZaKorisnika(korisnik);
+                            response.setResponse(rezervacije);
+                            break;
+                        case OTKAZI_REZERVACIJU:
+                            Rezervacija rezervacijaZaOtkazivanje = (Rezervacija) request.getArgument();
+                            ServerController.getInstance().otkaziRezervaciju(rezervacijaZaOtkazivanje);
+                            response.setResponse(null);
                             break;
                         default:
                             throw new AssertionError();

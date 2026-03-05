@@ -5,8 +5,15 @@
 package komunikacija;
 
 import domain.Korisnik;
+import domain.Rezervacija;
+import domain.SportskiObjekat;
+import domain.Termin;
+import domain.Trening;
 import enums.Operation;
 import java.net.Socket;
+import java.util.List;
+import komunikacija.KreirajRezervacijuRequest;
+import komunikacija.KreirajRezervacijuResponse;
 
 /**
  *
@@ -42,6 +49,19 @@ public class Komunikacija {
         }
     }
 
+    public void disconnect() {
+        try {
+            if (socket != null && !socket.isClosed()) {
+                socket.close();
+            }
+        } catch (Exception ignored) {
+        } finally {
+            socket = null;
+            sender = null;
+            receiver = null;
+        }
+    }
+
     public Korisnik login(Korisnik k) throws Exception {
         Request request = new Request(Operation.LOGIN, k);
         sender.send(request);
@@ -61,16 +81,62 @@ public class Komunikacija {
         }
     }
 
-    public void disconnect() {
-        try {
-            if (socket != null && !socket.isClosed()) {
-                socket.close();
-            }
-        } catch (Exception ignored) {
-        } finally {
-            socket = null;
-            sender = null;
-            receiver = null;
+    public List<SportskiObjekat> getAllSportskiObjekti() throws Exception {
+        Request request = new Request(Operation.GET_ALL_SPORTSKI_OBJEKTI, new SportskiObjekat());
+        sender.send(request);
+        Response response = (Response) receiver.receive();
+        if (response.getException() != null) {
+            throw response.getException();
+        }
+        return (List<SportskiObjekat>) response.getResponse();
+    }
+
+    public List<Trening> getTreninziZaObjekat(SportskiObjekat sportskiObjekat) throws Exception {
+        Request request = new Request(Operation.GET_TRENINZI_ZA_OBJEKAT, sportskiObjekat);
+        sender.send(request);
+        Response response = (Response) receiver.receive();
+        if (response.getException() != null) {
+            throw response.getException();
+        }
+        return (List<Trening>) response.getResponse();
+    }
+
+    public List<Termin> getTerminiZaObjekatITrening(Termin kriterijum) throws Exception {
+        Request request = new Request(Operation.GET_TERMINI_ZA_OBJEKAT_I_TRENING, kriterijum);
+        sender.send(request);
+        Response response = (Response) receiver.receive();
+        if (response.getException() != null) {
+            throw response.getException();
+        }
+        return (List<Termin>) response.getResponse();
+    }
+
+    public KreirajRezervacijuResponse kreirajRezervaciju(KreirajRezervacijuRequest requestData) throws Exception {
+        Request request = new Request(Operation.KREIRAJ_REZERVACIJU, requestData);
+        sender.send(request);
+        Response response = (Response) receiver.receive();
+        if (response.getException() != null) {
+            throw response.getException();
+        }
+        return (KreirajRezervacijuResponse) response.getResponse();
+    }
+
+    public List<Rezervacija> getRezervacijeZaKorisnika(Korisnik korisnik) throws Exception {
+        Request request = new Request(Operation.GET_REZERVACIJE_ZA_KORISNIKA, korisnik);
+        sender.send(request);
+        Response response = (Response) receiver.receive();
+        if (response.getException() != null) {
+            throw response.getException();
+        }
+        return (List<Rezervacija>) response.getResponse();
+    }
+
+    public void otkaziRezervaciju(Rezervacija rezervacija) throws Exception {
+        Request request = new Request(Operation.OTKAZI_REZERVACIJU, rezervacija);
+        sender.send(request);
+        Response response = (Response) receiver.receive();
+        if (response.getException() != null) {
+            throw response.getException();
         }
     }
 

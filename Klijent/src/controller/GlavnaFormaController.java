@@ -6,9 +6,15 @@ package controller;
 
 import cordinator.MainCordinator;
 import domain.Korisnik;
+import domain.Rezervacija;
+import domain.Termin;
 import forme.GlavnaForma;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JOptionPane;
 import komunikacija.Komunikacija;
 
@@ -19,6 +25,9 @@ import komunikacija.Komunikacija;
 public class GlavnaFormaController {
 
     private final GlavnaForma glavnaForma;
+    private final DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+    private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
+    private List<Rezervacija> rezervacijeUListi = new ArrayList<>();
 
     public GlavnaFormaController(GlavnaForma glavnaForma) {
         this.glavnaForma = glavnaForma;
@@ -91,6 +100,86 @@ public class GlavnaFormaController {
                 MainCordinator.getInstance().otvoriPlacanjeDialog();
             }
         });
+
+        glavnaForma.getjTabbedPane1().addChangeListener(e -> {
+            if (glavnaForma.getjTabbedPane1().getSelectedIndex() == 1) {
+                ucitajRezervacijeUlogovanogKorisnika();
+            }
+        });
+
+        glavnaForma.otkaziRezervacijuAddActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                otkaziSelektovanuRezervaciju();
+            }
+        });
+    }
+
+    private void ucitajRezervacijeUlogovanogKorisnika() {
+        try {
+            List<Rezervacija> rezervacije = Komunikacija.getInstance()
+                    .getRezervacijeZaKorisnika(MainCordinator.getInstance().getUlogovan());
+            rezervacijeUListi = rezervacije;
+
+            List<String> tekstoviRezervacija = new ArrayList<>();
+            for (Rezervacija rezervacija : rezervacije) {
+                tekstoviRezervacija.add(formatirajRezervaciju(rezervacija));
+            }
+
+            glavnaForma.postaviRezervacijeUListi(tekstoviRezervacija);
+        } catch (Exception e) {
+            rezervacijeUListi = new ArrayList<>();
+            JOptionPane.showMessageDialog(glavnaForma, e.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void otkaziSelektovanuRezervaciju() {
+        int selektovaniIndeks = glavnaForma.getSelektovaniIndeksRezervacije();
+        if (selektovaniIndeks < 0 || selektovaniIndeks >= rezervacijeUListi.size()) {
+            JOptionPane.showMessageDialog(glavnaForma, "Izaberite rezervaciju koju zelite da otkazete.", "Upozorenje", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Rezervacija rezervacija = rezervacijeUListi.get(selektovaniIndeks);
+        try {
+            Komunikacija.getInstance().otkaziRezervaciju(rezervacija);
+            ucitajRezervacijeUlogovanogKorisnika();
+            JOptionPane.showMessageDialog(glavnaForma, "Rezervacija je uspesno otkazana.", "Informacija", JOptionPane.INFORMATION_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(glavnaForma, e.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private String formatirajRezervaciju(Rezervacija rezervacija) {
+        Termin termin = rezervacija != null ? rezervacija.getTermin() : null;
+        String nazivObjekta = "-";
+        String nazivTreninga = "-";
+
+        if (termin != null && termin.getSportskiObjekat() != null && termin.getSportskiObjekat().getNaziv() != null) {
+            nazivObjekta = termin.getSportskiObjekat().getNaziv();
+        }
+        if (termin != null && termin.getTrening() != null && termin.getTrening().getNaziv() != null) {
+            nazivTreninga = termin.getTrening().getNaziv();
+        }
+
+        return "Rez#" + (rezervacija != null && rezervacija.getId() != null ? rezervacija.getId() : "-")
+                + " | " + nazivObjekta
+                + " | " + nazivTreninga
+                + " | " + formatirajTermin(termin);
+    }
+
+    private String formatirajTermin(Termin termin) {
+        if (termin == null) {
+            return "-";
+        }
+
+        LocalDateTime pocetak = termin.getPocetak();
+        LocalDateTime kraj = termin.getKraj();
+        if (pocetak == null || kraj == null) {
+            return "-";
+        }
+
+        return pocetak.format(dateTimeFormatter) + " - " + kraj.format(timeFormatter);
     }
 
     public GlavnaForma getGlavnaForma() {

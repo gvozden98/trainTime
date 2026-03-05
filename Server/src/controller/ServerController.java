@@ -5,7 +5,20 @@
 package controller;
 
 import domain.Korisnik;
+import domain.Rezervacija;
+import domain.SportskiObjekat;
+import domain.Termin;
+import domain.Trening;
+import java.util.List;
+import komunikacija.KreirajRezervacijuRequest;
+import komunikacija.KreirajRezervacijuResponse;
 import so.SOLogin;
+import so.SOKreirajRacun;
+import so.SONadjiRezervacijeZaKorisnika;
+import so.SONadjiSportskeObj;
+import so.SONadjiTermine;
+import so.SONadjiTreninge;
+import so.SOOtkaziRezervaciju;
 
 /**
  *
@@ -30,5 +43,40 @@ public class ServerController {
         SOLogin so = new SOLogin();
         so.execute((Korisnik) k);
         return so.getKorisnik();
+    }
+
+    public List<SportskiObjekat> nadjiSportskeObjekte(SportskiObjekat kriterijum) throws Exception {
+        SONadjiSportskeObj so = new SONadjiSportskeObj();
+        so.execute(kriterijum);
+        return so.getSportskiObjekti();
+    }
+
+    public List<Trening> nadjiTreningeZaObjekat(SportskiObjekat sportskiObjekat) throws Exception {
+        SONadjiTreninge so = new SONadjiTreninge();
+        so.execute(sportskiObjekat);
+        return so.getTreninzi();
+    }
+
+    public List<Termin> nadjiTermineZaObjekatITrening(Termin kriterijum) throws Exception {
+        SONadjiTermine so = new SONadjiTermine();
+        so.execute(kriterijum);
+        return so.getTermini();
+    }
+
+    public KreirajRezervacijuResponse kreirajRezervaciju(KreirajRezervacijuRequest request) throws Exception {
+        SOKreirajRacun so = new SOKreirajRacun();
+        so.execute(request);
+        return so.getResponse();
+    }
+
+    public List<Rezervacija> nadjiRezervacijeZaKorisnika(Korisnik korisnik) throws Exception {
+        SONadjiRezervacijeZaKorisnika so = new SONadjiRezervacijeZaKorisnika();
+        so.execute(korisnik);
+        return so.getRezervacije();
+    }
+
+    public void otkaziRezervaciju(Rezervacija rezervacija) throws Exception {
+        SOOtkaziRezervaciju so = new SOOtkaziRezervaciju();
+        so.execute(rezervacija);
     }
 }

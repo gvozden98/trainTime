@@ -4,6 +4,9 @@
  */
 package forme;
 
+import domain.Trening;
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author Ognjen
@@ -52,7 +55,6 @@ public class izaberiTreningDialog extends javax.swing.JDialog {
         izaberiBtn.setText("Izaberi trening");
 
         cmbNazivTreninga.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
-        cmbNazivTreninga.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -141,11 +143,31 @@ public class izaberiTreningDialog extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> cmbNazivTreninga;
+    private javax.swing.JComboBox<Trening> cmbNazivTreninga;
     private javax.swing.JButton izaberiBtn;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea opisTxtArea;
     private javax.swing.JLabel trajanjeMinLbl;
     // End of variables declaration//GEN-END:variables
+
+    public javax.swing.JComboBox<Trening> getCmbNazivTreninga() {
+        return cmbNazivTreninga;
+    }
+
+    public javax.swing.JTextArea getOpisTxtArea() {
+        return opisTxtArea;
+    }
+
+    public javax.swing.JLabel getTrajanjeMinLbl() {
+        return trajanjeMinLbl;
+    }
+
+    public void cmbNazivTreningaAddActionListener(ActionListener actionListener) {
+        cmbNazivTreninga.addActionListener(actionListener);
+    }
+
+    public void izaberiTreningAddActionListener(ActionListener actionListener) {
+        izaberiBtn.addActionListener(actionListener);
+    }
 }

@@ -113,8 +113,11 @@ public class Rezervacija implements AbstractDomainObject {
             LocalDateTime kreiranoU = kreiranoTimestamp != null ? kreiranoTimestamp.toLocalDateTime() : null;
 
             Long administratorId = rs.getLong("potvrdio_admin_id");
-            Administrator administrator = new Administrator();
-            administrator.setId(administratorId);
+            Administrator administrator = null;
+            if (!rs.wasNull()) {
+                administrator = new Administrator();
+                administrator.setId(administratorId);
+            }
 
             String razlogOdbijanja = rs.getString("razlog_odbijanja");
 
@@ -131,7 +134,9 @@ public class Rezervacija implements AbstractDomainObject {
 
     @Override
     public String vratiVrednostiZaUbacivanje() {
-        return "'" + termin.getId() + "','" + korisnik.getId() + "','" + statusRezervacije + "','" + kreiranoU + "','" + administrator.getId() + "','" + razlogOdbijanja + "'";
+        String adminIdSql = administrator != null && administrator.getId() != null ? "'" + administrator.getId() + "'" : "NULL";
+        String razlogSql = razlogOdbijanja != null ? "'" + razlogOdbijanja + "'" : "NULL";
+        return "'" + termin.getId() + "','" + korisnik.getId() + "','" + statusRezervacije + "','" + kreiranoU + "'," + adminIdSql + "," + razlogSql;
     }
 
     @Override
@@ -146,6 +151,8 @@ public class Rezervacija implements AbstractDomainObject {
 
     @Override
     public String vratiVrednostiZaIzmenu() {
-        return "termin_id='" + termin.getId() + "',korisnik_id='" + korisnik.getId() + "',status='" + statusRezervacije + "',kreirano_u='" + kreiranoU + "',potvrdio_admin_id='" + administrator.getId() + "',razlog_odbijanja='" + razlogOdbijanja + "'";
+        String adminIdSql = administrator != null && administrator.getId() != null ? "'" + administrator.getId() + "'" : "NULL";
+        String razlogSql = razlogOdbijanja != null ? "'" + razlogOdbijanja + "'" : "NULL";
+        return "termin_id='" + termin.getId() + "',korisnik_id='" + korisnik.getId() + "',status='" + statusRezervacije + "',kreirano_u='" + kreiranoU + "',potvrdio_admin_id=" + adminIdSql + ",razlog_odbijanja=" + razlogSql;
     }
 }

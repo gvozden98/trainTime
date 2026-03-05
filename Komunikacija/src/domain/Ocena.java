@@ -15,7 +15,7 @@ public class Ocena implements AbstractDomainObject {
     private TipOcene tipOcene;
     private SportskiObjekat sportskiObjekat;
     private Korisnik korisnik;
-    private int vrednost;
+    private Double vrednost;
     private String komentar;
     private LocalDateTime vremeKreiranja;
 
@@ -26,7 +26,7 @@ public class Ocena implements AbstractDomainObject {
         this.id = id;
     }
 
-    public Ocena(Long id, Rezervacija rezervacija, TipOcene tipOcene, SportskiObjekat sportskiObjekat, Korisnik korisnik, int vrednost, String komentar, LocalDateTime vremeKreiranja) {
+    public Ocena(Long id, Rezervacija rezervacija, TipOcene tipOcene, SportskiObjekat sportskiObjekat, Korisnik korisnik, Double vrednost, String komentar, LocalDateTime vremeKreiranja) {
         this.id = id;
         this.rezervacija = rezervacija;
         this.tipOcene = tipOcene;
@@ -63,7 +63,7 @@ public class Ocena implements AbstractDomainObject {
             Korisnik korisnik = new Korisnik();
             korisnik.setId(korisnikId);
 
-            int vrednost = rs.getInt("vrednost");
+            Double vrednost = rs.getDouble("vrednost");
             String komentar = rs.getString("komentar");
 
             Timestamp kreiranoTimestamp = rs.getTimestamp("kreirano_u");
@@ -140,11 +140,11 @@ public class Ocena implements AbstractDomainObject {
         this.korisnik = korisnik;
     }
 
-    public int getVrednost() {
+    public Double getVrednost() {
         return vrednost;
     }
 
-    public void setVrednost(int vrednost) {
+    public void setVrednost(Double vrednost) {
         this.vrednost = vrednost;
     }
 

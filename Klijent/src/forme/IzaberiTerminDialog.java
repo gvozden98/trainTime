@@ -4,6 +4,9 @@
  */
 package forme;
 
+import domain.Termin;
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author Ognjen
@@ -30,9 +33,11 @@ public class IzaberiTerminDialog extends javax.swing.JDialog {
         datumJLabel = new javax.swing.JLabel();
         datumJLabel1 = new javax.swing.JLabel();
         cmbNazivTreninga = new javax.swing.JComboBox<>();
-        datumJLabel2 = new javax.swing.JLabel();
-        datumJLabel3 = new javax.swing.JLabel();
+        pocetakVrednostDatumaLbl = new javax.swing.JLabel();
+        krajVrednostDatumaLbl = new javax.swing.JLabel();
         izaberiBtn = new javax.swing.JButton();
+        datumJLabel4 = new javax.swing.JLabel();
+        krajLbl = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -43,43 +48,51 @@ public class IzaberiTerminDialog extends javax.swing.JDialog {
         datumJLabel1.setText("Trening");
 
         cmbNazivTreninga.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
-        cmbNazivTreninga.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        datumJLabel2.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
-        datumJLabel2.setText("Pocetak");
+        pocetakVrednostDatumaLbl.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        pocetakVrednostDatumaLbl.setText("Pocetak");
 
-        datumJLabel3.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
-        datumJLabel3.setText("Kraj");
+        krajVrednostDatumaLbl.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        krajVrednostDatumaLbl.setText("Kraj");
 
         izaberiBtn.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
         izaberiBtn.setText("Izaberi termin");
+
+        datumJLabel4.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        datumJLabel4.setText("Pocetak");
+
+        krajLbl.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        krajLbl.setText("Kraj");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(datumJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(datumJLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(datumJLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(datumJLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addComponent(datumJLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(datumJLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(43, 43, 43)
-                        .addComponent(cmbNazivTreninga, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 38, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(izaberiBtn)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(pocetakVrednostDatumaLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(krajVrednostDatumaLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(17, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(datumJLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(krajLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))))
             .addGroup(layout.createSequentialGroup()
-                .addGap(127, 127, 127)
-                .addComponent(izaberiBtn)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(41, 41, 41)
+                .addComponent(cmbNazivTreninga, javax.swing.GroupLayout.PREFERRED_SIZE, 479, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -90,13 +103,17 @@ public class IzaberiTerminDialog extends javax.swing.JDialog {
                     .addComponent(datumJLabel1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cmbNazivTreninga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(datumJLabel2)
-                    .addComponent(datumJLabel3))
+                    .addComponent(datumJLabel4)
+                    .addComponent(krajLbl))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(pocetakVrednostDatumaLbl)
+                    .addComponent(krajVrednostDatumaLbl))
                 .addGap(18, 18, 18)
                 .addComponent(izaberiBtn)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         pack();
@@ -145,11 +162,41 @@ public class IzaberiTerminDialog extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> cmbNazivTreninga;
+    private javax.swing.JComboBox<Termin> cmbNazivTreninga;
     private javax.swing.JLabel datumJLabel;
     private javax.swing.JLabel datumJLabel1;
-    private javax.swing.JLabel datumJLabel2;
-    private javax.swing.JLabel datumJLabel3;
+    private javax.swing.JLabel datumJLabel4;
     private javax.swing.JButton izaberiBtn;
+    private javax.swing.JLabel krajLbl;
+    private javax.swing.JLabel krajVrednostDatumaLbl;
+    private javax.swing.JLabel pocetakVrednostDatumaLbl;
     // End of variables declaration//GEN-END:variables
+
+    public javax.swing.JComboBox<Termin> getCmbTermini() {
+        return cmbNazivTreninga;
+    }
+
+    public javax.swing.JLabel getObjekatLbl() {
+        return datumJLabel;
+    }
+
+    public javax.swing.JLabel getTreningLbl() {
+        return datumJLabel1;
+    }
+
+    public javax.swing.JLabel getPocetakLbl() {
+        return pocetakVrednostDatumaLbl;
+    }
+
+    public javax.swing.JLabel getKrajLbl() {
+        return krajVrednostDatumaLbl;
+    }
+
+    public void cmbTerminiAddActionListener(ActionListener actionListener) {
+        cmbNazivTreninga.addActionListener(actionListener);
+    }
+
+    public void izaberiTerminAddActionListener(ActionListener actionListener) {
+        izaberiBtn.addActionListener(actionListener);
+    }
 }

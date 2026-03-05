@@ -7,6 +7,9 @@ import controller.IzaberiTreningController;
 import controller.LoginController;
 import controller.PlacanjeController;
 import domain.Korisnik;
+import domain.SportskiObjekat;
+import domain.Termin;
+import domain.Trening;
 import forme.GlavnaForma;
 import forme.IzaberiSportskiObjekatDialog;
 import forme.IzaberiTerminDialog;
@@ -25,6 +28,9 @@ public class MainCordinator {
     private IzaberiTerminController izaberiTerminController;
     private PlacanjeController placanjeController;
     private Korisnik ulogovan;
+    private SportskiObjekat izabraniSportskiObjekat;
+    private Trening izabraniTrening;
+    private Termin izabraniTermin;
 
     private MainCordinator() {
     }
@@ -50,6 +56,30 @@ public class MainCordinator {
 
     public void setUlogovan(Korisnik ulogovan) {
         this.ulogovan = ulogovan;
+    }
+
+    public SportskiObjekat getIzabraniSportskiObjekat() {
+        return izabraniSportskiObjekat;
+    }
+
+    public void setIzabraniSportskiObjekat(SportskiObjekat izabraniSportskiObjekat) {
+        this.izabraniSportskiObjekat = izabraniSportskiObjekat;
+    }
+
+    public Trening getIzabraniTrening() {
+        return izabraniTrening;
+    }
+
+    public void setIzabraniTrening(Trening izabraniTrening) {
+        this.izabraniTrening = izabraniTrening;
+    }
+
+    public Termin getIzabraniTermin() {
+        return izabraniTermin;
+    }
+
+    public void setIzabraniTermin(Termin izabraniTermin) {
+        this.izabraniTermin = izabraniTermin;
     }
 
     public GlavnaFormaController getGlavnaFormaController() {

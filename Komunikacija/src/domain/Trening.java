@@ -96,4 +96,9 @@ public class Trening implements AbstractDomainObject {
     public String vratiVrednostiZaIzmenu() {
         return "naziv='" + naziv + "',opis='" + opis + "',trajanje_min='" + trajanjeMin + "'";
     }
+
+    @Override
+    public String toString() {
+        return naziv;
+    }
 }

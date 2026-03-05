@@ -4,6 +4,9 @@
  */
 package forme;
 
+import domain.SportskiObjekat;
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author Ognjen
@@ -32,11 +35,9 @@ public class IzaberiSportskiObjekatDialog extends javax.swing.JDialog {
         jScrollPane1 = new javax.swing.JScrollPane();
         opisTxtArea = new javax.swing.JTextArea();
         jProgressBar1 = new javax.swing.JProgressBar();
-        adresaLbl1 = new javax.swing.JLabel();
+        ocenaLbl = new javax.swing.JLabel();
         izaberiBtn = new javax.swing.JButton();
         cmbSportskiObjekat = new javax.swing.JComboBox<>();
-        adresaLbl2 = new javax.swing.JLabel();
-        iznosCeneLbl = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -52,22 +53,15 @@ public class IzaberiSportskiObjekatDialog extends javax.swing.JDialog {
         opisTxtArea.setEnabled(false);
         jScrollPane1.setViewportView(opisTxtArea);
 
-        jProgressBar1.setMaximum(5);
+        jProgressBar1.setMaximum(500);
 
-        adresaLbl1.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
-        adresaLbl1.setText("Ocena");
+        ocenaLbl.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
+        ocenaLbl.setText("Ocena");
 
         izaberiBtn.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
         izaberiBtn.setText("Izaberi objekat");
 
         cmbSportskiObjekat.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
-        cmbSportskiObjekat.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        adresaLbl2.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
-        adresaLbl2.setText("Cena -- ");
-
-        iznosCeneLbl.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
-        iznosCeneLbl.setText("iznos");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -78,21 +72,17 @@ public class IzaberiSportskiObjekatDialog extends javax.swing.JDialog {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(cmbSportskiObjekat, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(adresaLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(izaberiBtn)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(adresaLbl1, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(ocenaLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jProgressBar1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(adresaLbl2, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(iznosCeneLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 31, Short.MAX_VALUE)))
+                                .addComponent(jProgressBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 214, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(cmbSportskiObjekat, javax.swing.GroupLayout.PREFERRED_SIZE, 235, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(adresaLbl, javax.swing.GroupLayout.DEFAULT_SIZE, 293, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
@@ -110,11 +100,7 @@ public class IzaberiSportskiObjekatDialog extends javax.swing.JDialog {
                         .addComponent(jProgressBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 15, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(7, 7, 7)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(adresaLbl2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(iznosCeneLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(adresaLbl1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addComponent(ocenaLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(izaberiBtn)
                 .addContainerGap(12, Short.MAX_VALUE))
@@ -178,14 +164,53 @@ public class IzaberiSportskiObjekatDialog extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel adresaLbl;
-    private javax.swing.JLabel adresaLbl1;
-    private javax.swing.JLabel adresaLbl2;
-    private javax.swing.JComboBox<String> cmbSportskiObjekat;
+    private javax.swing.JComboBox<SportskiObjekat> cmbSportskiObjekat;
     private javax.swing.JButton izaberiBtn;
-    private javax.swing.JLabel iznosCeneLbl;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JProgressBar jProgressBar1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel ocenaLbl;
     private javax.swing.JTextArea opisTxtArea;
     // End of variables declaration//GEN-END:variables
+
+    public javax.swing.JComboBox<SportskiObjekat> getCmbSportskiObjekat() {
+        return cmbSportskiObjekat;
+    }
+
+    public void setCmbSportskiObjekat(javax.swing.JComboBox<SportskiObjekat> cmbSportskiObjekat) {
+        this.cmbSportskiObjekat = cmbSportskiObjekat;
+    }
+
+    public void fillFieldsBasedOnCMBSelect(ActionListener actionListener) {
+        cmbSportskiObjekat.addActionListener(actionListener);
+    }
+
+    public void izaberiObjekatAddActionListener(ActionListener actionListener) {
+        izaberiBtn.addActionListener(actionListener);
+    }
+
+    public javax.swing.JLabel getAdresaLbl() {
+        return adresaLbl;
+    }
+
+    public void setAdresaLbl(javax.swing.JLabel adresaLbl) {
+        this.adresaLbl = adresaLbl;
+    }
+
+    public javax.swing.JProgressBar getjProgressBar1() {
+        return jProgressBar1;
+    }
+
+    public void setjProgressBar1(javax.swing.JProgressBar jProgressBar1) {
+        this.jProgressBar1 = jProgressBar1;
+    }
+
+    public javax.swing.JTextArea getOpisTxtArea() {
+        return opisTxtArea;
+    }
+
+    public void setOpisTxtArea(javax.swing.JTextArea opisTxtArea) {
+        this.opisTxtArea = opisTxtArea;
+    }
+
 }

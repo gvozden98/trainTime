@@ -3,6 +3,8 @@ package forme;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
+import javax.swing.DefaultListModel;
 import javax.swing.JLabel;
 import javax.swing.Timer;
 
@@ -16,8 +18,16 @@ public class GlavnaForma extends javax.swing.JFrame {
         setTitle("TrainTime");
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+        jList1.setModel(new DefaultListModel<>());
+        disableRezervisiTextBoxovi();
         prikaziDatum();
         prikaziVreme();
+    }
+
+    private void disableRezervisiTextBoxovi() {
+        jTextField1.setEnabled(false);
+        jTextField2.setEnabled(false);
+        jTextField3.setEnabled(false);
     }
 
     private void prikaziVreme() {
@@ -160,11 +170,6 @@ public class GlavnaForma extends javax.swing.JFrame {
         jButton7.setText("Izmeni termin");
 
         jList1.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(153, 153, 153), null));
-        jList1.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5", " " };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
         jScrollPane1.setViewportView(jList1);
 
         jButton8.setFont(new java.awt.Font("Bauhaus 93", 0, 22)); // NOI18N
@@ -402,6 +407,44 @@ public class GlavnaForma extends javax.swing.JFrame {
 
     public void rezervisiAddActionListner(ActionListener actionListener) {
         jButton4.addActionListener(actionListener);
+    }
+
+    public void otkaziRezervacijuAddActionListener(ActionListener actionListener) {
+        jButton8.addActionListener(actionListener);
+    }
+
+    public void setTxtObjekat(String nazivObjekta) {
+        jTextField1.setText(nazivObjekta);
+    }
+
+    public void setTxtTrening(String nazivTreninga) {
+        jTextField2.setText(nazivTreninga);
+    }
+
+    public void setTxtTermin(String terminTekst) {
+        jTextField3.setText(terminTekst);
+    }
+
+    public boolean isPlacanjeOnlineSelektovano() {
+        return jCheckBox1.isSelected();
+    }
+
+    public void dodajRezervacijuUTabelu(String tekst) {
+        DefaultListModel<String> model = (DefaultListModel<String>) jList1.getModel();
+        model.addElement(tekst);
+    }
+
+    public void postaviRezervacijeUListi(List<String> rezervacije) {
+        DefaultListModel<String> model = (DefaultListModel<String>) jList1.getModel();
+        model.clear();
+
+        for (String rezervacija : rezervacije) {
+            model.addElement(rezervacija);
+        }
+    }
+
+    public int getSelektovaniIndeksRezervacije() {
+        return jList1.getSelectedIndex();
     }
 
 }

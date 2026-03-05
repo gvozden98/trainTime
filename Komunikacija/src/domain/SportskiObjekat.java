@@ -107,4 +107,10 @@ public class SportskiObjekat implements AbstractDomainObject {
     public String vratiVrednostiZaIzmenu() {
         return "naziv='" + naziv + "',adresa='" + adresa + "',opis='" + opis + "'";
     }
+
+    @Override
+    public String toString() {
+        return naziv;
+    }
+
 }
