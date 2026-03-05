@@ -27,17 +27,76 @@ public class IzaberiTerminDialog extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        datumJLabel = new javax.swing.JLabel();
+        datumJLabel1 = new javax.swing.JLabel();
+        cmbNazivTreninga = new javax.swing.JComboBox<>();
+        datumJLabel2 = new javax.swing.JLabel();
+        datumJLabel3 = new javax.swing.JLabel();
+        izaberiBtn = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+        datumJLabel.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        datumJLabel.setText("objekat");
+
+        datumJLabel1.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        datumJLabel1.setText("Trening");
+
+        cmbNazivTreninga.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
+        cmbNazivTreninga.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        datumJLabel2.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        datumJLabel2.setText("Pocetak");
+
+        datumJLabel3.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        datumJLabel3.setText("Kraj");
+
+        izaberiBtn.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
+        izaberiBtn.setText("Izaberi termin");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(datumJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(datumJLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(datumJLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(datumJLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(43, 43, 43)
+                        .addComponent(cmbNazivTreninga, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 38, Short.MAX_VALUE)))
+                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(127, 127, 127)
+                .addComponent(izaberiBtn)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(datumJLabel)
+                    .addComponent(datumJLabel1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbNazivTreninga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(datumJLabel2)
+                    .addComponent(datumJLabel3))
+                .addGap(18, 18, 18)
+                .addComponent(izaberiBtn)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -86,5 +145,11 @@ public class IzaberiTerminDialog extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> cmbNazivTreninga;
+    private javax.swing.JLabel datumJLabel;
+    private javax.swing.JLabel datumJLabel1;
+    private javax.swing.JLabel datumJLabel2;
+    private javax.swing.JLabel datumJLabel3;
+    private javax.swing.JButton izaberiBtn;
     // End of variables declaration//GEN-END:variables
 }

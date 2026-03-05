@@ -51,6 +51,11 @@ public class ClientThread extends Thread {
                             server.handleLogin(this, k.getEmail());
                             response.setResponse(k);
                             break;
+                        case LOGOUT:
+                            Korisnik kUlogovan = (Korisnik) request.getArgument();
+                            response.setResponse(kUlogovan);
+                            running = false;
+                            break;
                         default:
                             throw new AssertionError();
                     }

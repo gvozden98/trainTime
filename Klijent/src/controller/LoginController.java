@@ -21,10 +21,10 @@ public class LoginController {
         loginDialog.loginAddActionListner(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                prijava(e);
+                login(e);
             }
 
-            private void prijava(ActionEvent e) {
+            private void login(ActionEvent e) {
                 String email = loginDialog.getjTextField1().getText().trim();
                 String password = String.valueOf(loginDialog.getjPasswordField1().getPassword());
                 Korisnik k = new Korisnik();

@@ -9,6 +9,8 @@ import domain.Korisnik;
 import forme.GlavnaForma;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.JOptionPane;
+import komunikacija.Komunikacija;
 
 /**
  *
@@ -39,6 +41,60 @@ public class GlavnaFormaController {
                 glavnaForma.getjTabbedPane1().setSelectedIndex(2);
             }
         });
+
+        glavnaForma.logoutAddActionListner(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                logout();
+            }
+
+            public void logout() {
+                try {
+                    Komunikacija.getInstance().logout(MainCordinator.getInstance().getUlogovan());
+                    Komunikacija.getInstance().disconnect();
+                    MainCordinator.getInstance().setUlogovan(null);
+                    JOptionPane.showMessageDialog(glavnaForma, "Uspesno ste se izlogovali", "Dovidjenja", JOptionPane.INFORMATION_MESSAGE);
+                    glavnaForma.setVisible(false);
+                    glavnaForma.dispose();
+                    System.exit(0);
+                } catch (Exception e) {
+                    JOptionPane.showMessageDialog(glavnaForma, e.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+
+        });
+
+        glavnaForma.izaberiSportskiObjekatAddActionListner(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                MainCordinator.getInstance().otvoriIzaberiSportskiObjekatDialog();
+            }
+        });
+
+        glavnaForma.izaberiTreningAddActionListner(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                MainCordinator.getInstance().otvoriIzaberiTreningDialog();
+            }
+        });
+
+        glavnaForma.izaberiTerminAddActionListner(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                MainCordinator.getInstance().otvoriIzaberiTerminDialog();
+            }
+        });
+
+        glavnaForma.rezervisiAddActionListner(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                MainCordinator.getInstance().otvoriPlacanjeDialog();
+            }
+        });
+    }
+
+    public GlavnaForma getGlavnaForma() {
+        return glavnaForma;
     }
 
 }

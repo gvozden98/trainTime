@@ -6,7 +6,6 @@ package komunikacija;
 
 import domain.Korisnik;
 import enums.Operation;
-import java.io.IOException;
 import java.net.Socket;
 
 /**
@@ -51,6 +50,28 @@ public class Komunikacija {
             throw response.getException();
         }
         return (Korisnik) response.getResponse();
+    }
+
+    public void logout(Korisnik k) throws Exception {
+        Request request = new Request(Operation.LOGOUT, k);
+        sender.send(request);
+        Response response = (Response) receiver.receive();
+        if (response.getException() != null) {
+            throw response.getException();
+        }
+    }
+
+    public void disconnect() {
+        try {
+            if (socket != null && !socket.isClosed()) {
+                socket.close();
+            }
+        } catch (Exception ignored) {
+        } finally {
+            socket = null;
+            sender = null;
+            receiver = null;
+        }
     }
 
 }

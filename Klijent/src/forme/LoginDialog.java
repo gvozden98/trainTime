@@ -46,13 +46,14 @@ public class LoginDialog extends javax.swing.JDialog {
         jLabel1.setText("Email");
 
         jTextField1.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
-        jTextField1.setBorder(new javax.swing.border.MatteBorder(null));
+        jTextField1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         jTextField1.setPreferredSize(new java.awt.Dimension(64, 38));
 
         jLabel2.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
         jLabel2.setText("Sifra");
 
         jPasswordField1.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
+        jPasswordField1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jButton1.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
         jButton1.setText("Login");
@@ -98,7 +99,7 @@ public class LoginDialog extends javax.swing.JDialog {
                     .addComponent(jLabel2))
                 .addGap(18, 18, 18)
                 .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(22, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         pack();

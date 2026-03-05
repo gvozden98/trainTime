@@ -27,17 +27,175 @@ public class PlacanjeDialog extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        rezerviacijaIdLbl = new javax.swing.JLabel();
+        brojRacunalbl = new javax.swing.JLabel();
+        vremeKreiranjaLbl = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        rezerviacijaIdLbl1 = new javax.swing.JLabel();
+        rezerviacijaIdLbl2 = new javax.swing.JLabel();
+        rezerviacijaIdLbl3 = new javax.swing.JLabel();
+        rezerviacijaIdLbl4 = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        vremeKreiranjaLbl1 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
+        vremeKreiranjaLbl2 = new javax.swing.JLabel();
+        jTextField2 = new javax.swing.JTextField();
+        vremeKreiranjaLbl3 = new javax.swing.JLabel();
+        jTextField3 = new javax.swing.JTextField();
+        jButton1 = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+        rezerviacijaIdLbl.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        rezerviacijaIdLbl.setText("Rezervacija id");
+
+        brojRacunalbl.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        brojRacunalbl.setText("broj_racuna");
+
+        vremeKreiranjaLbl.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        vremeKreiranjaLbl.setText("vreme_kreiranja");
+
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Stavka Racuna", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Bauhaus 93", 0, 14))); // NOI18N
+
+        rezerviacijaIdLbl1.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
+        rezerviacijaIdLbl1.setText("rb");
+
+        rezerviacijaIdLbl2.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
+        rezerviacijaIdLbl2.setText("nacin_placanja");
+
+        rezerviacijaIdLbl3.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
+        rezerviacijaIdLbl3.setText("popust");
+
+        rezerviacijaIdLbl4.setFont(new java.awt.Font("Bauhaus 93", 0, 28)); // NOI18N
+        rezerviacijaIdLbl4.setText("iznos");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(rezerviacijaIdLbl2, javax.swing.GroupLayout.DEFAULT_SIZE, 219, Short.MAX_VALUE)
+                    .addComponent(rezerviacijaIdLbl1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(rezerviacijaIdLbl3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(rezerviacijaIdLbl4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(rezerviacijaIdLbl1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(rezerviacijaIdLbl2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(rezerviacijaIdLbl3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(rezerviacijaIdLbl4)
+                .addContainerGap())
+        );
+
+        jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Potrebni podaci", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Bauhaus 93", 0, 14))); // NOI18N
+
+        vremeKreiranjaLbl1.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        vremeKreiranjaLbl1.setText("Broj kartice");
+
+        jTextField1.setFont(new java.awt.Font("Bauhaus 93", 0, 14)); // NOI18N
+        jTextField1.setBorder(new javax.swing.border.MatteBorder(null));
+        jTextField1.setPreferredSize(new java.awt.Dimension(64, 38));
+
+        vremeKreiranjaLbl2.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        vremeKreiranjaLbl2.setText("Datum isteka");
+
+        jTextField2.setFont(new java.awt.Font("Bauhaus 93", 0, 14)); // NOI18N
+        jTextField2.setBorder(new javax.swing.border.MatteBorder(null));
+        jTextField2.setPreferredSize(new java.awt.Dimension(64, 38));
+
+        vremeKreiranjaLbl3.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        vremeKreiranjaLbl3.setText("ccv");
+
+        jTextField3.setFont(new java.awt.Font("Bauhaus 93", 0, 14)); // NOI18N
+        jTextField3.setBorder(new javax.swing.border.MatteBorder(null));
+        jTextField3.setPreferredSize(new java.awt.Dimension(64, 38));
+
+        jButton1.setFont(new java.awt.Font("Bauhaus 93", 0, 18)); // NOI18N
+        jButton1.setText("Plati");
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(vremeKreiranjaLbl1)
+                            .addComponent(vremeKreiranjaLbl2)
+                            .addComponent(vremeKreiranjaLbl3))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+            .addComponent(jTextField3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(63, 63, 63)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(83, Short.MAX_VALUE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(vremeKreiranjaLbl1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(vremeKreiranjaLbl2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jTextField2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(vremeKreiranjaLbl3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jTextField3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(36, 36, 36)
+                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(38, 38, 38))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(rezerviacijaIdLbl)
+                    .addComponent(vremeKreiranjaLbl)
+                    .addComponent(brojRacunalbl))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(rezerviacijaIdLbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(vremeKreiranjaLbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(brojRacunalbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(16, 16, 16)
+                        .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap())
         );
 
         pack();
@@ -86,5 +244,23 @@ public class PlacanjeDialog extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel brojRacunalbl;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField jTextField2;
+    private javax.swing.JTextField jTextField3;
+    private javax.swing.JLabel rezerviacijaIdLbl;
+    private javax.swing.JLabel rezerviacijaIdLbl1;
+    private javax.swing.JLabel rezerviacijaIdLbl2;
+    private javax.swing.JLabel rezerviacijaIdLbl3;
+    private javax.swing.JLabel rezerviacijaIdLbl4;
+    private javax.swing.JLabel vremeKreiranjaLbl;
+    private javax.swing.JLabel vremeKreiranjaLbl1;
+    private javax.swing.JLabel vremeKreiranjaLbl2;
+    private javax.swing.JLabel vremeKreiranjaLbl3;
     // End of variables declaration//GEN-END:variables
 }
