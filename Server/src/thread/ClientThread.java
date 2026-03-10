@@ -2,6 +2,7 @@ package thread;
 
 import controller.ServerController;
 import domain.Korisnik;
+import domain.Ocena;
 import domain.Rezervacija;
 import domain.SportskiObjekat;
 import domain.Termin;
@@ -97,6 +98,11 @@ public class ClientThread extends Thread {
                         case IZMENI_REZERVACIJU:
                             IzmeniRezervacijuRequest zahtevZaIzmenu = (IzmeniRezervacijuRequest) request.getArgument();
                             ServerController.getInstance().izmeniRezervaciju(zahtevZaIzmenu);
+                            response.setResponse(null);
+                            break;
+                        case SACUVAJ_OCENU:
+                            Ocena ocena = (Ocena) request.getArgument();
+                            ServerController.getInstance().sacuvajOcenu(ocena);
                             response.setResponse(null);
                             break;
                         default:

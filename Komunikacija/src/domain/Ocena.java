@@ -82,7 +82,8 @@ public class Ocena implements AbstractDomainObject {
 
     @Override
     public String vratiVrednostiZaUbacivanje() {
-        return "'" + rezervacija.getId() + "','" + tipOcene + "','" + sportskiObjekat.getId() + "','" + korisnik.getId() + "','" + vrednost + "','" + komentar + "','" + vremeKreiranja + "'";
+        String komentarSql = komentar != null ? escapeSql(komentar) : "";
+        return "'" + rezervacija.getId() + "','" + tipOcene + "','" + sportskiObjekat.getId() + "','" + korisnik.getId() + "','" + vrednost + "','" + komentarSql + "','" + vremeKreiranja + "'";
     }
 
     @Override
@@ -97,7 +98,8 @@ public class Ocena implements AbstractDomainObject {
 
     @Override
     public String vratiVrednostiZaIzmenu() {
-        return "rezervacija_id='" + rezervacija.getId() + "',tip='" + tipOcene + "',objekat_id='" + sportskiObjekat.getId() + "',korisnik_id='" + korisnik.getId() + "',vrednost='" + vrednost + "',komentar='" + komentar + "',kreirano_u='" + vremeKreiranja + "'";
+        String komentarSql = komentar != null ? escapeSql(komentar) : "";
+        return "rezervacija_id='" + rezervacija.getId() + "',tip='" + tipOcene + "',objekat_id='" + sportskiObjekat.getId() + "',korisnik_id='" + korisnik.getId() + "',vrednost='" + vrednost + "',komentar='" + komentarSql + "',kreirano_u='" + vremeKreiranja + "'";
     }
 
     public Long getId() {
@@ -162,5 +164,9 @@ public class Ocena implements AbstractDomainObject {
 
     public void setVremeKreiranja(LocalDateTime vremeKreiranja) {
         this.vremeKreiranja = vremeKreiranja;
+    }
+    
+    private String escapeSql(String vrednost) {
+        return vrednost.replace("'", "''");
     }
 }

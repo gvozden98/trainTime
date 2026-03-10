@@ -19,6 +19,7 @@ public class GlavnaForma extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         jList1.setModel(new DefaultListModel<>());
+        listZavrseneRezervacije.setModel(new DefaultListModel<>());
         disableRezervisiTextBoxovi();
         prikaziDatum();
         prikaziVreme();
@@ -81,6 +82,9 @@ public class GlavnaForma extends javax.swing.JFrame {
         datumJLabel1 = new javax.swing.JLabel();
         jCheckBox1 = new javax.swing.JCheckBox();
         jPanel4 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        listZavrseneRezervacije = new javax.swing.JList<>();
+        btnOceniObjekat = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setFont(new java.awt.Font("Bauhaus 93", 0, 10)); // NOI18N
@@ -286,18 +290,40 @@ public class GlavnaForma extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Rezervisi", jPanel3);
 
+        listZavrseneRezervacije.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(153, 153, 153), null));
+        jScrollPane3.setViewportView(listZavrseneRezervacije);
+
+        btnOceniObjekat.setFont(new java.awt.Font("Bauhaus 93", 0, 22)); // NOI18N
+        btnOceniObjekat.setText("Oceni objekat");
+
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 507, Short.MAX_VALUE)
+            .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel4Layout.createSequentialGroup()
+                    .addContainerGap()
+                    .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(jPanel4Layout.createSequentialGroup()
+                            .addComponent(btnOceniObjekat)
+                            .addGap(282, 282, 282))
+                        .addComponent(jScrollPane3))
+                    .addContainerGap()))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 304, Short.MAX_VALUE)
+            .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel4Layout.createSequentialGroup()
+                    .addContainerGap()
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 242, Short.MAX_VALUE)
+                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                    .addComponent(btnOceniObjekat)
+                    .addContainerGap()))
         );
 
-        jTabbedPane1.addTab("Ocene", jPanel4);
+        jTabbedPane1.addTab("Istorija", jPanel4);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -357,6 +383,7 @@ public class GlavnaForma extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnOceniObjekat;
     private javax.swing.JLabel datumJLabel;
     private javax.swing.JLabel datumJLabel1;
     private javax.swing.JLabel imejLabel;
@@ -375,10 +402,12 @@ public class GlavnaForma extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;
+    private javax.swing.JList<String> listZavrseneRezervacije;
     private javax.swing.JButton logoutBtn;
     private javax.swing.JButton rezervisiTerminBtn;
     private javax.swing.JLabel vremeJLabel;
@@ -464,6 +493,31 @@ public class GlavnaForma extends javax.swing.JFrame {
 
     public int getSelektovaniIndeksRezervacije() {
         return jList1.getSelectedIndex();
+    }
+    
+    public int getSelektovaniIndeksZavrseneRezervacije() {
+        return listZavrseneRezervacije.getSelectedIndex();
+    }
+    
+    public void oceniObjekatAddActionListener(ActionListener actionListener) {
+        btnOceniObjekat.addActionListener(actionListener);
+    }
+
+    public void postaviZavrseneRezervacijeUListi(List<String> rezervacije) {
+        DefaultListModel<String> model = (DefaultListModel<String>) listZavrseneRezervacije.getModel();
+        model.clear();
+
+        for (String rezervacija : rezervacije) {
+            model.addElement(rezervacija);
+        }
+    }
+
+    public String getNazivSelektovanogTaba() {
+        int selectedIndex = jTabbedPane1.getSelectedIndex();
+        if (selectedIndex < 0) {
+            return "";
+        }
+        return jTabbedPane1.getTitleAt(selectedIndex);
     }
 
 }

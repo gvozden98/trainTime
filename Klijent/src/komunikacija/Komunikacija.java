@@ -5,6 +5,7 @@
 package komunikacija;
 
 import domain.Korisnik;
+import domain.Ocena;
 import domain.Rezervacija;
 import domain.SportskiObjekat;
 import domain.Termin;
@@ -143,6 +144,15 @@ public class Komunikacija {
 
     public void izmeniRezervaciju(IzmeniRezervacijuRequest requestData) throws Exception {
         Request request = new Request(Operation.IZMENI_REZERVACIJU, requestData);
+        sender.send(request);
+        Response response = (Response) receiver.receive();
+        if (response.getException() != null) {
+            throw response.getException();
+        }
+    }
+
+    public void sacuvajOcenu(Ocena ocena) throws Exception {
+        Request request = new Request(Operation.SACUVAJ_OCENU, ocena);
         sender.send(request);
         Response response = (Response) receiver.receive();
         if (response.getException() != null) {

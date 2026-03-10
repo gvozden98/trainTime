@@ -8,7 +8,9 @@ import cordinator.MainCordinator;
 import domain.Korisnik;
 import domain.Rezervacija;
 import domain.Termin;
+import enums.StatusRezervacije;
 import forme.GlavnaForma;
+import forme.IzaberiOcenuDialog;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDateTime;
@@ -28,6 +30,7 @@ public class GlavnaFormaController {
     private final DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
     private final DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
     private List<Rezervacija> rezervacijeUListi = new ArrayList<>();
+    private List<Rezervacija> zavrseneRezervacijeUListi = new ArrayList<>();
 
     public GlavnaFormaController(GlavnaForma glavnaForma) {
         this.glavnaForma = glavnaForma;
@@ -106,7 +109,8 @@ public class GlavnaFormaController {
         });
 
         glavnaForma.getjTabbedPane1().addChangeListener(e -> {
-            if (glavnaForma.getjTabbedPane1().getSelectedIndex() == 1) {
+            String nazivSelektovanogTaba = glavnaForma.getNazivSelektovanogTaba();
+            if ("Rezervacije".equals(nazivSelektovanogTaba) || "Istorija".equals(nazivSelektovanogTaba)) {
                 ucitajRezervacijeUlogovanogKorisnika();
             }
         });
@@ -124,22 +128,41 @@ public class GlavnaFormaController {
                 izmeniSelektovanuRezervaciju();
             }
         });
+        
+        glavnaForma.oceniObjekatAddActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                oceniSelektovanuZavrsenuRezervaciju();
+            }
+        });
     }
 
     private void ucitajRezervacijeUlogovanogKorisnika() {
         try {
             List<Rezervacija> rezervacije = Komunikacija.getInstance()
                     .getRezervacijeZaKorisnika(MainCordinator.getInstance().getUlogovan());
-            rezervacijeUListi = rezervacije;
+            rezervacijeUListi = new ArrayList<>();
+            zavrseneRezervacijeUListi = new ArrayList<>();
 
-            List<String> tekstoviRezervacija = new ArrayList<>();
+            List<String> tekstoviAktivnihRezervacija = new ArrayList<>();
+            List<String> tekstoviZavrsenihRezervacija = new ArrayList<>();
             for (Rezervacija rezervacija : rezervacije) {
-                tekstoviRezervacija.add(formatirajRezervaciju(rezervacija));
+                if (jeIstorijskaRezervacija(rezervacija)) {
+                    zavrseneRezervacijeUListi.add(rezervacija);
+                    tekstoviZavrsenihRezervacija.add(formatirajRezervaciju(rezervacija));
+                } else {
+                    rezervacijeUListi.add(rezervacija);
+                    tekstoviAktivnihRezervacija.add(formatirajRezervaciju(rezervacija));
+                }
             }
 
-            glavnaForma.postaviRezervacijeUListi(tekstoviRezervacija);
+            glavnaForma.postaviRezervacijeUListi(tekstoviAktivnihRezervacija);
+            glavnaForma.postaviZavrseneRezervacijeUListi(tekstoviZavrsenihRezervacija);
         } catch (Exception e) {
             rezervacijeUListi = new ArrayList<>();
+            zavrseneRezervacijeUListi = new ArrayList<>();
+            glavnaForma.postaviRezervacijeUListi(new ArrayList<>());
+            glavnaForma.postaviZavrseneRezervacijeUListi(new ArrayList<>());
             JOptionPane.showMessageDialog(glavnaForma, e.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -181,6 +204,38 @@ public class GlavnaFormaController {
         MainCordinator.getInstance().setRezervacijaZaIzmenu(rezervacija);
 
         MainCordinator.getInstance().otvoriIzaberiTerminDialog();
+    }
+    
+    private void oceniSelektovanuZavrsenuRezervaciju() {
+        int selektovaniIndeks = glavnaForma.getSelektovaniIndeksZavrseneRezervacije();
+        if (selektovaniIndeks < 0 || selektovaniIndeks >= zavrseneRezervacijeUListi.size()) {
+            JOptionPane.showMessageDialog(glavnaForma, "Izaberite zavrsenu rezervaciju koju zelite da ocenite.", "Upozorenje", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        Rezervacija rezervacija = zavrseneRezervacijeUListi.get(selektovaniIndeks);
+        if (rezervacija != null && rezervacija.getStatusRezervacije() == StatusRezervacije.OCENJENA) {
+            JOptionPane.showMessageDialog(glavnaForma, "Ova rezervacija je vec ocenjena.", "Informacija", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        if (rezervacija == null || rezervacija.getTermin() == null || rezervacija.getTermin().getSportskiObjekat() == null) {
+            JOptionPane.showMessageDialog(glavnaForma, "Nedostaju podaci o objektu za ocenjivanje.", "Upozorenje", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        IzaberiOcenuController ocenaController = new IzaberiOcenuController(
+                new IzaberiOcenuDialog(glavnaForma, true),
+                rezervacija
+        );
+        ocenaController.otvori();
+    }
+    
+    private boolean jeIstorijskaRezervacija(Rezervacija rezervacija) {
+        if (rezervacija == null || rezervacija.getStatusRezervacije() == null) {
+            return false;
+        }
+        return rezervacija.getStatusRezervacije() == StatusRezervacije.ZAVRSENA
+                || rezervacija.getStatusRezervacije() == StatusRezervacije.OCENJENA;
     }
 
     private String formatirajRezervaciju(Rezervacija rezervacija) {

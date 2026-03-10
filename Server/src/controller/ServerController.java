@@ -5,6 +5,7 @@
 package controller;
 
 import domain.Korisnik;
+import domain.Ocena;
 import domain.Rezervacija;
 import domain.SportskiObjekat;
 import domain.Termin;
@@ -22,6 +23,7 @@ import so.SONadjiTermine;
 import so.SONadjiTreninge;
 import so.SOOznaciZavrseneRezervacije;
 import so.SOOtkaziRezervaciju;
+import so.SOSacuvajOcenu;
 
 /**
  *
@@ -89,5 +91,10 @@ public class ServerController {
     public void izmeniRezervaciju(IzmeniRezervacijuRequest request) throws Exception {
         SOIzmeniRezervaciju so = new SOIzmeniRezervaciju();
         so.execute(request);
+    }
+
+    public void sacuvajOcenu(Ocena ocena) throws Exception {
+        SOSacuvajOcenu so = new SOSacuvajOcenu();
+        so.execute(ocena);
     }
 }
