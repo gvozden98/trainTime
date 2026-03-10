@@ -24,7 +24,7 @@ public class Administrator implements AbstractDomainObject {
 
     @Override
     public String vratiNazivTabele() {
-        return "administartor";
+        return "administrator";
     }
 
     @Override

@@ -4,6 +4,7 @@
  */
 package controller;
 
+import domain.Administrator;
 import domain.Korisnik;
 import domain.Ocena;
 import domain.Rezervacija;
@@ -16,6 +17,7 @@ import komunikacija.KreirajRezervacijuResponse;
 import komunikacija.IzmeniRezervacijuRequest;
 import so.SOIzmeniRezervaciju;
 import so.SOLogin;
+import so.SOLoginAdministrator;
 import so.SOKreirajRacun;
 import so.SONadjiRezervacijeZaKorisnika;
 import so.SONadjiSportskeObj;
@@ -48,6 +50,12 @@ public class ServerController {
         SOLogin so = new SOLogin();
         so.execute((Korisnik) k);
         return so.getKorisnik();
+    }
+
+    public Administrator loginAdministrator(Administrator administrator) throws Exception {
+        SOLoginAdministrator so = new SOLoginAdministrator();
+        so.execute(administrator);
+        return so.getAdministrator();
     }
 
     public List<SportskiObjekat> nadjiSportskeObjekte(SportskiObjekat kriterijum) throws Exception {

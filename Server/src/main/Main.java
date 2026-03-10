@@ -1,10 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package main;
 
-import forms.ServerskaForma;
+import controller.LoginDialogServerController;
+import forms.LoginDialogServer;
 
 /**
  *
@@ -13,7 +10,7 @@ import forms.ServerskaForma;
 public class Main {
 
     public static void main(String[] args) {
-        ServerskaForma forma = new ServerskaForma();
-        forma.setVisible(true);
+        LoginDialogServerController loginController = new LoginDialogServerController(new LoginDialogServer(null, true));
+        loginController.otvori();
     }
 }

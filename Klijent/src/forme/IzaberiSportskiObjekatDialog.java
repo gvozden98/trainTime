@@ -47,7 +47,8 @@ public class IzaberiSportskiObjekatDialog extends javax.swing.JDialog {
         adresaLbl.setText("adresa");
 
         opisTxtArea.setColumns(20);
-        opisTxtArea.setFont(new java.awt.Font("Bauhaus 93", 0, 14)); // NOI18N
+        opisTxtArea.setFont(new java.awt.Font("Bauhaus 93", 0, 24)); // NOI18N
+        opisTxtArea.setForeground(new java.awt.Color(0, 0, 0));
         opisTxtArea.setRows(5);
         opisTxtArea.setText("text o objektu");
         opisTxtArea.setEnabled(false);

@@ -1,7 +1,6 @@
 package domain;
 
 import enums.StatusRezervacije;
-import java.io.Serializable;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
