@@ -7,6 +7,7 @@ import controller.IzaberiTreningController;
 import controller.LoginController;
 import controller.PlacanjeController;
 import domain.Korisnik;
+import domain.Rezervacija;
 import domain.SportskiObjekat;
 import domain.Termin;
 import domain.Trening;
@@ -31,6 +32,7 @@ public class MainCordinator {
     private SportskiObjekat izabraniSportskiObjekat;
     private Trening izabraniTrening;
     private Termin izabraniTermin;
+    private Rezervacija rezervacijaZaIzmenu;
 
     private MainCordinator() {
     }
@@ -80,6 +82,14 @@ public class MainCordinator {
 
     public void setIzabraniTermin(Termin izabraniTermin) {
         this.izabraniTermin = izabraniTermin;
+    }
+
+    public Rezervacija getRezervacijaZaIzmenu() {
+        return rezervacijaZaIzmenu;
+    }
+
+    public void setRezervacijaZaIzmenu(Rezervacija rezervacijaZaIzmenu) {
+        this.rezervacijaZaIzmenu = rezervacijaZaIzmenu;
     }
 
     public GlavnaFormaController getGlavnaFormaController() {

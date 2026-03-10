@@ -12,6 +12,7 @@ import java.net.Socket;
 import java.util.List;
 import komunikacija.KreirajRezervacijuRequest;
 import komunikacija.KreirajRezervacijuResponse;
+import komunikacija.IzmeniRezervacijuRequest;
 import komunikacija.Receiver;
 import komunikacija.Request;
 import komunikacija.Response;
@@ -91,6 +92,11 @@ public class ClientThread extends Thread {
                         case OTKAZI_REZERVACIJU:
                             Rezervacija rezervacijaZaOtkazivanje = (Rezervacija) request.getArgument();
                             ServerController.getInstance().otkaziRezervaciju(rezervacijaZaOtkazivanje);
+                            response.setResponse(null);
+                            break;
+                        case IZMENI_REZERVACIJU:
+                            IzmeniRezervacijuRequest zahtevZaIzmenu = (IzmeniRezervacijuRequest) request.getArgument();
+                            ServerController.getInstance().izmeniRezervaciju(zahtevZaIzmenu);
                             response.setResponse(null);
                             break;
                         default:

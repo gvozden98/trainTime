@@ -14,6 +14,7 @@ import java.net.Socket;
 import java.util.List;
 import komunikacija.KreirajRezervacijuRequest;
 import komunikacija.KreirajRezervacijuResponse;
+import komunikacija.IzmeniRezervacijuRequest;
 
 /**
  *
@@ -133,6 +134,15 @@ public class Komunikacija {
 
     public void otkaziRezervaciju(Rezervacija rezervacija) throws Exception {
         Request request = new Request(Operation.OTKAZI_REZERVACIJU, rezervacija);
+        sender.send(request);
+        Response response = (Response) receiver.receive();
+        if (response.getException() != null) {
+            throw response.getException();
+        }
+    }
+
+    public void izmeniRezervaciju(IzmeniRezervacijuRequest requestData) throws Exception {
+        Request request = new Request(Operation.IZMENI_REZERVACIJU, requestData);
         sender.send(request);
         Response response = (Response) receiver.receive();
         if (response.getException() != null) {

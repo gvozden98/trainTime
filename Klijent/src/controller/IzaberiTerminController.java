@@ -1,6 +1,7 @@
 package controller;
 
 import cordinator.MainCordinator;
+import domain.Rezervacija;
 import domain.SportskiObjekat;
 import domain.Termin;
 import domain.Trening;
@@ -13,12 +14,14 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import komunikacija.Komunikacija;
+import komunikacija.IzmeniRezervacijuRequest;
 
 public class IzaberiTerminController {
 
     private final IzaberiTerminDialog dialog;
     private List<Termin> termini;
-    private Termin poslednjiAktivanTermin;
+    private Termin poslednjiDozvoljeniTermin;
+    private Termin terminVezanZaRezervaciju;
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
     public IzaberiTerminController(IzaberiTerminDialog dialog) {
@@ -29,6 +32,10 @@ public class IzaberiTerminController {
     }
 
     public void otvori() {
+        if (MainCordinator.getInstance().getIzabraniSportskiObjekat() == null
+                || MainCordinator.getInstance().getIzabraniTrening() == null) {
+            return;
+        }
         dialog.setTitle("Izaberi termin - TrainTime");
         dialog.setResizable(false);
         dialog.setLocationRelativeTo(dialog.getParent());
@@ -56,23 +63,29 @@ public class IzaberiTerminController {
             kriterijum.setSportskiObjekat(sportskiObjekat);
             kriterijum.setTrening(trening);
 
-            termini = Komunikacija.getInstance().getTerminiZaObjekatITrening(kriterijum);
-            for (Termin termin : termini) {
-                dialog.getCmbTermini().addItem(termin);
-            }
+            dialog.getCmbTermini().removeAllItems();
+            List<Termin> sviTermini = Komunikacija.getInstance().getTerminiZaObjekatITrening(kriterijum);
+            Rezervacija rezervacijaZaIzmenu = MainCordinator.getInstance().getRezervacijaZaIzmenu();
+            terminVezanZaRezervaciju = rezervacijaZaIzmenu != null ? rezervacijaZaIzmenu.getTermin() : null;
+            Termin terminIzListe = pronadjiPoId(terminVezanZaRezervaciju, sviTermini);
 
-            for (Termin termin : termini) {
-                if (termin.getStatusTermina() == StatusTermina.AKTIVAN) {
-                    poslednjiAktivanTermin = termin;
-                    break;
+            termini = new ArrayList<>();
+            for (Termin termin : sviTermini) {
+                if (jeTerminVezanZaRezervaciju(termin) || termin.getStatusTermina() == StatusTermina.AKTIVAN) {
+                    termini.add(termin);
+                    dialog.getCmbTermini().addItem(termin);
                 }
             }
 
-            if (poslednjiAktivanTermin != null) {
-                dialog.getCmbTermini().setSelectedItem(poslednjiAktivanTermin);
-                postaviPodatkeTermina(poslednjiAktivanTermin);
-            } else if (!termini.isEmpty()) {
-                postaviPodatkeTermina(termini.get(0));
+            Termin inicijalnoSelektovan = terminIzListe != null ? terminIzListe : pronadjiPrviAktivan(termini);
+            if (inicijalnoSelektovan == null && !termini.isEmpty()) {
+                inicijalnoSelektovan = termini.get(0);
+            }
+
+            if (inicijalnoSelektovan != null) {
+                poslednjiDozvoljeniTermin = inicijalnoSelektovan;
+                dialog.getCmbTermini().setSelectedItem(inicijalnoSelektovan);
+                postaviPodatkeTermina(inicijalnoSelektovan);
             } else {
                 dialog.getPocetakLbl().setText("Pocetak");
                 dialog.getKrajLbl().setText("Kraj");
@@ -91,16 +104,16 @@ public class IzaberiTerminController {
                     return;
                 }
 
-                if (termin.getStatusTermina() != StatusTermina.AKTIVAN) {
-                    JOptionPane.showMessageDialog(dialog, "Moguce je izabrati samo aktivan termin.", "Upozorenje", JOptionPane.WARNING_MESSAGE);
-                    if (poslednjiAktivanTermin != null) {
-                        dialog.getCmbTermini().setSelectedItem(poslednjiAktivanTermin);
-                        postaviPodatkeTermina(poslednjiAktivanTermin);
+                if (!dozvoljenTermin(termin)) {
+                    JOptionPane.showMessageDialog(dialog, "Moguce je izabrati samo slobodan termin.", "Upozorenje", JOptionPane.WARNING_MESSAGE);
+                    if (poslednjiDozvoljeniTermin != null) {
+                        dialog.getCmbTermini().setSelectedItem(poslednjiDozvoljeniTermin);
+                        postaviPodatkeTermina(poslednjiDozvoljeniTermin);
                     }
                     return;
                 }
 
-                poslednjiAktivanTermin = termin;
+                poslednjiDozvoljeniTermin = termin;
                 postaviPodatkeTermina(termin);
             }
         });
@@ -113,8 +126,14 @@ public class IzaberiTerminController {
                     JOptionPane.showMessageDialog(dialog, "Nije izabran termin.", "Upozorenje", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
-                if (termin.getStatusTermina() != StatusTermina.AKTIVAN) {
-                    JOptionPane.showMessageDialog(dialog, "Moguce je izabrati samo aktivan termin.", "Upozorenje", JOptionPane.WARNING_MESSAGE);
+                if (!dozvoljenTermin(termin)) {
+                    JOptionPane.showMessageDialog(dialog, "Moguce je izabrati samo slobodan termin.", "Upozorenje", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+
+                Rezervacija rezervacijaZaIzmenu = MainCordinator.getInstance().getRezervacijaZaIzmenu();
+                if (rezervacijaZaIzmenu != null) {
+                    izmeniRezervaciju(rezervacijaZaIzmenu, termin);
                     return;
                 }
 
@@ -132,6 +151,73 @@ public class IzaberiTerminController {
     private void postaviPodatkeTermina(Termin termin) {
         dialog.getPocetakLbl().setText(format(termin.getPocetak()));
         dialog.getKrajLbl().setText(format(termin.getKraj()));
+    }
+
+    private boolean dozvoljenTermin(Termin termin) {
+        return termin != null
+                && (termin.getStatusTermina() == StatusTermina.AKTIVAN || jeTerminVezanZaRezervaciju(termin));
+    }
+
+    private boolean jeTerminVezanZaRezervaciju(Termin termin) {
+        if (terminVezanZaRezervaciju == null || termin == null) {
+            return false;
+        }
+        Long terminId = termin.getId();
+        Long idVezanogTermina = terminVezanZaRezervaciju.getId();
+        return terminId != null && terminId.equals(idVezanogTermina);
+    }
+
+    private Termin pronadjiPoId(Termin trazeniTermin, List<Termin> listaTermina) {
+        if (trazeniTermin == null || trazeniTermin.getId() == null) {
+            return null;
+        }
+
+        for (Termin termin : listaTermina) {
+            if (termin != null && termin.getId() != null && termin.getId().equals(trazeniTermin.getId())) {
+                return termin;
+            }
+        }
+        return null;
+    }
+
+    private Termin pronadjiPrviAktivan(List<Termin> listaTermina) {
+        for (Termin termin : listaTermina) {
+            if (termin != null && termin.getStatusTermina() == StatusTermina.AKTIVAN) {
+                return termin;
+            }
+        }
+        return null;
+    }
+
+    private void izmeniRezervaciju(Rezervacija staraRezervacija, Termin noviTermin) {
+        Termin stariTermin = staraRezervacija != null ? staraRezervacija.getTermin() : null;
+        if (stariTermin != null
+                && stariTermin.getId() != null
+                && noviTermin.getId() != null
+                && stariTermin.getId().equals(noviTermin.getId())) {
+            MainCordinator.getInstance().setRezervacijaZaIzmenu(null);
+            JOptionPane.showMessageDialog(dialog, "Izabrali ste isti termin. Nema izmena.", "Informacija", JOptionPane.INFORMATION_MESSAGE);
+            dialog.dispose();
+            return;
+        }
+
+        try {
+            IzmeniRezervacijuRequest request = new IzmeniRezervacijuRequest(
+                    staraRezervacija,
+                    noviTermin
+            );
+            Komunikacija.getInstance().izmeniRezervaciju(request);
+
+            MainCordinator.getInstance().setRezervacijaZaIzmenu(null);
+            MainCordinator.getInstance().setIzabraniTermin(noviTermin);
+            MainCordinator.getInstance().getGlavnaFormaController().osveziRezervacije();
+            MainCordinator.getInstance().getGlavnaFormaController().getGlavnaForma().getjTabbedPane1().setSelectedIndex(1);
+
+            JOptionPane.showMessageDialog(dialog, "Rezervacija je uspesno izmenjena.", "Informacija", JOptionPane.INFORMATION_MESSAGE);
+            dialog.dispose();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(dialog, ex.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private String format(java.time.LocalDateTime vreme) {

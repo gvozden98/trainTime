@@ -76,6 +76,7 @@ public class GlavnaFormaController {
         glavnaForma.izaberiSportskiObjekatAddActionListner(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                MainCordinator.getInstance().setRezervacijaZaIzmenu(null);
                 MainCordinator.getInstance().otvoriIzaberiSportskiObjekatDialog();
             }
         });
@@ -83,6 +84,7 @@ public class GlavnaFormaController {
         glavnaForma.izaberiTreningAddActionListner(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                MainCordinator.getInstance().setRezervacijaZaIzmenu(null);
                 MainCordinator.getInstance().otvoriIzaberiTreningDialog();
             }
         });
@@ -90,6 +92,7 @@ public class GlavnaFormaController {
         glavnaForma.izaberiTerminAddActionListner(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                MainCordinator.getInstance().setRezervacijaZaIzmenu(null);
                 MainCordinator.getInstance().otvoriIzaberiTerminDialog();
             }
         });
@@ -97,6 +100,7 @@ public class GlavnaFormaController {
         glavnaForma.rezervisiAddActionListner(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                MainCordinator.getInstance().setRezervacijaZaIzmenu(null);
                 MainCordinator.getInstance().otvoriPlacanjeDialog();
             }
         });
@@ -111,6 +115,13 @@ public class GlavnaFormaController {
             @Override
             public void actionPerformed(ActionEvent e) {
                 otkaziSelektovanuRezervaciju();
+            }
+        });
+
+        glavnaForma.izmeniRezervacijuAddActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                izmeniSelektovanuRezervaciju();
             }
         });
     }
@@ -150,6 +161,28 @@ public class GlavnaFormaController {
         }
     }
 
+    private void izmeniSelektovanuRezervaciju() {
+        int selektovaniIndeks = glavnaForma.getSelektovaniIndeksRezervacije();
+        if (selektovaniIndeks < 0 || selektovaniIndeks >= rezervacijeUListi.size()) {
+            JOptionPane.showMessageDialog(glavnaForma, "Izaberite rezervaciju koju zelite da izmenite.", "Upozorenje", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        Rezervacija rezervacija = rezervacijeUListi.get(selektovaniIndeks);
+        Termin termin = rezervacija != null ? rezervacija.getTermin() : null;
+        if (termin == null || termin.getSportskiObjekat() == null || termin.getTrening() == null) {
+            JOptionPane.showMessageDialog(glavnaForma, "Nedostaju podaci o objektu, treningu ili terminu rezervacije.", "Upozorenje", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        MainCordinator.getInstance().setIzabraniSportskiObjekat(termin.getSportskiObjekat());
+        MainCordinator.getInstance().setIzabraniTrening(termin.getTrening());
+        MainCordinator.getInstance().setIzabraniTermin(termin);
+        MainCordinator.getInstance().setRezervacijaZaIzmenu(rezervacija);
+
+        MainCordinator.getInstance().otvoriIzaberiTerminDialog();
+    }
+
     private String formatirajRezervaciju(Rezervacija rezervacija) {
         Termin termin = rezervacija != null ? rezervacija.getTermin() : null;
         String nazivObjekta = "-";
@@ -184,6 +217,10 @@ public class GlavnaFormaController {
 
     public GlavnaForma getGlavnaForma() {
         return glavnaForma;
+    }
+
+    public void osveziRezervacije() {
+        ucitajRezervacijeUlogovanogKorisnika();
     }
 
 }

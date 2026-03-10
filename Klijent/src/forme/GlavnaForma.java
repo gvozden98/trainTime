@@ -167,13 +167,13 @@ public class GlavnaForma extends javax.swing.JFrame {
         jTabbedPane1.addTab("Pocetna", jPanel1);
 
         jButton7.setFont(new java.awt.Font("Bauhaus 93", 0, 22)); // NOI18N
-        jButton7.setText("Izmeni termin");
+        jButton7.setText("Izmeni rezervaciju");
 
         jList1.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(153, 153, 153), null));
         jScrollPane1.setViewportView(jList1);
 
         jButton8.setFont(new java.awt.Font("Bauhaus 93", 0, 22)); // NOI18N
-        jButton8.setText("Otkazi termin");
+        jButton8.setText("Otkazi rezervaciju");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -183,10 +183,10 @@ public class GlavnaForma extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 107, Short.MAX_VALUE)
-                        .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane1))
+                        .addComponent(jButton7)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButton8))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 495, Short.MAX_VALUE))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -411,6 +411,10 @@ public class GlavnaForma extends javax.swing.JFrame {
 
     public void otkaziRezervacijuAddActionListener(ActionListener actionListener) {
         jButton8.addActionListener(actionListener);
+    }
+
+    public void izmeniRezervacijuAddActionListener(ActionListener actionListener) {
+        jButton7.addActionListener(actionListener);
     }
 
     public void setTxtObjekat(String nazivObjekta) {

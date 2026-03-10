@@ -12,6 +12,8 @@ import domain.Trening;
 import java.util.List;
 import komunikacija.KreirajRezervacijuRequest;
 import komunikacija.KreirajRezervacijuResponse;
+import komunikacija.IzmeniRezervacijuRequest;
+import so.SOIzmeniRezervaciju;
 import so.SOLogin;
 import so.SOKreirajRacun;
 import so.SONadjiRezervacijeZaKorisnika;
@@ -78,5 +80,10 @@ public class ServerController {
     public void otkaziRezervaciju(Rezervacija rezervacija) throws Exception {
         SOOtkaziRezervaciju so = new SOOtkaziRezervaciju();
         so.execute(rezervacija);
+    }
+
+    public void izmeniRezervaciju(IzmeniRezervacijuRequest request) throws Exception {
+        SOIzmeniRezervaciju so = new SOIzmeniRezervaciju();
+        so.execute(request);
     }
 }

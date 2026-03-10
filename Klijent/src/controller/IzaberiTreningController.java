@@ -24,6 +24,9 @@ public class IzaberiTreningController {
     }
 
     public void otvori() {
+        if (MainCordinator.getInstance().getIzabraniSportskiObjekat() == null) {
+            return;
+        }
         dialog.setTitle("Izaberi trening - TrainTime");
         dialog.setResizable(false);
         dialog.setLocationRelativeTo(dialog.getParent());
