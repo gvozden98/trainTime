@@ -20,6 +20,7 @@ import so.SONadjiRezervacijeZaKorisnika;
 import so.SONadjiSportskeObj;
 import so.SONadjiTermine;
 import so.SONadjiTreninge;
+import so.SOOznaciZavrseneRezervacije;
 import so.SOOtkaziRezervaciju;
 
 /**
@@ -72,6 +73,9 @@ public class ServerController {
     }
 
     public List<Rezervacija> nadjiRezervacijeZaKorisnika(Korisnik korisnik) throws Exception {
+        SOOznaciZavrseneRezervacije soOznaciZavrsene = new SOOznaciZavrseneRezervacije();
+        soOznaciZavrsene.execute(korisnik);
+
         SONadjiRezervacijeZaKorisnika so = new SONadjiRezervacijeZaKorisnika();
         so.execute(korisnik);
         return so.getRezervacije();

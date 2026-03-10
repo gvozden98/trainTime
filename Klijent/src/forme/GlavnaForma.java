@@ -80,6 +80,7 @@ public class GlavnaForma extends javax.swing.JFrame {
         jButton4 = new javax.swing.JButton();
         datumJLabel1 = new javax.swing.JLabel();
         jCheckBox1 = new javax.swing.JCheckBox();
+        jPanel4 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setFont(new java.awt.Font("Bauhaus 93", 0, 10)); // NOI18N
@@ -201,7 +202,7 @@ public class GlavnaForma extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        jTabbedPane1.addTab("Vase Rezervacije", jPanel2);
+        jTabbedPane1.addTab("Rezervacije", jPanel2);
 
         jButton1.setFont(new java.awt.Font("Bauhaus 93", 0, 22)); // NOI18N
         jButton1.setText("Izaberi sportski objekat");
@@ -285,6 +286,19 @@ public class GlavnaForma extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Rezervisi", jPanel3);
 
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 507, Short.MAX_VALUE)
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 304, Short.MAX_VALUE)
+        );
+
+        jTabbedPane1.addTab("Ocene", jPanel4);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -359,6 +373,7 @@ public class GlavnaForma extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTextField jTextField1;

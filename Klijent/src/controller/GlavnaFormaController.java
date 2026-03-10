@@ -187,6 +187,7 @@ public class GlavnaFormaController {
         Termin termin = rezervacija != null ? rezervacija.getTermin() : null;
         String nazivObjekta = "-";
         String nazivTreninga = "-";
+        String statusRezervacije = "-";
 
         if (termin != null && termin.getSportskiObjekat() != null && termin.getSportskiObjekat().getNaziv() != null) {
             nazivObjekta = termin.getSportskiObjekat().getNaziv();
@@ -194,11 +195,15 @@ public class GlavnaFormaController {
         if (termin != null && termin.getTrening() != null && termin.getTrening().getNaziv() != null) {
             nazivTreninga = termin.getTrening().getNaziv();
         }
+        if (rezervacija != null && rezervacija.getStatusRezervacije() != null) {
+            statusRezervacije = rezervacija.getStatusRezervacije().name().replace('_', ' ');
+        }
 
         return "Rez#" + (rezervacija != null && rezervacija.getId() != null ? rezervacija.getId() : "-")
                 + " | " + nazivObjekta
                 + " | " + nazivTreninga
-                + " | " + formatirajTermin(termin);
+                + " | " + formatirajTermin(termin)
+                + " | " + statusRezervacije;
     }
 
     private String formatirajTermin(Termin termin) {

@@ -16,6 +16,11 @@ public class SOOtkaziRezervaciju extends AbstractSO {
             throw new Exception("Nije dozvoljeno otkazivanje tudje rezervacije.");
         }
 
+        if (rezervacija.getStatusRezervacije() != StatusRezervacije.NA_CEKANJU
+                && rezervacija.getStatusRezervacije() != StatusRezervacije.POTVRDJENA) {
+            throw new Exception("Moguce je otkazati samo aktivnu rezervaciju.");
+        }
+
         rezervacija.setStatusRezervacije(StatusRezervacije.ODBIJENA);
         rezervacija.setRazlogOdbijanja("Korisnik otkazao");
         rezervacija.setAdministrator(null);

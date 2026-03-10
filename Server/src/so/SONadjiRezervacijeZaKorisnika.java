@@ -19,7 +19,7 @@ public class SONadjiRezervacijeZaKorisnika extends AbstractSO {
         rezervacije = new ArrayList<>();
 
         String uslov = "WHERE korisnik_id=" + korisnik.getId()
-                + " AND status IN ('NA_CEKANJU','POTVRDJENA')"
+                + " AND status IN ('NA_CEKANJU','POTVRDJENA','ZAVRSENA')"
                 + " ORDER BY kreirano_u DESC";
         List<AbstractDomainObject> rezultat = broker.getAll(new Rezervacija(), uslov);
 
