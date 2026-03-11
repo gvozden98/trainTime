@@ -18,11 +18,14 @@ import komunikacija.IzmeniRezervacijuRequest;
 import so.SOIzmeniRezervaciju;
 import so.SOLogin;
 import so.SOLoginAdministrator;
+import so.SONadjiRezervacijeNaCekanjuZaObjekat;
 import so.SOKreirajRacun;
 import so.SONadjiRezervacijeZaKorisnika;
 import so.SONadjiSportskeObj;
 import so.SONadjiTermine;
 import so.SONadjiTreninge;
+import so.SOOdbijRezervaciju;
+import so.SOOdobriRezervaciju;
 import so.SOOznaciZavrseneRezervacije;
 import so.SOOtkaziRezervaciju;
 import so.SOSacuvajOcenu;
@@ -89,6 +92,25 @@ public class ServerController {
         SONadjiRezervacijeZaKorisnika so = new SONadjiRezervacijeZaKorisnika();
         so.execute(korisnik);
         return so.getRezervacije();
+    }
+
+    public List<Rezervacija> nadjiRezervacijeNaCekanjuZaObjekat(Administrator administrator) throws Exception {
+        SONadjiRezervacijeNaCekanjuZaObjekat so = new SONadjiRezervacijeNaCekanjuZaObjekat();
+        so.execute(administrator);
+        return so.getRezervacije();
+    }
+
+    public void odobriRezervaciju(Rezervacija rezervacija, Administrator administrator) throws Exception {
+        rezervacija.setAdministrator(administrator);
+        SOOdobriRezervaciju so = new SOOdobriRezervaciju();
+        so.execute(rezervacija);
+    }
+
+    public void odbijRezervaciju(Rezervacija rezervacija, Administrator administrator, String komentar) throws Exception {
+        rezervacija.setAdministrator(administrator);
+        rezervacija.setRazlogOdbijanja(komentar);
+        SOOdbijRezervaciju so = new SOOdbijRezervaciju();
+        so.execute(rezervacija);
     }
 
     public void otkaziRezervaciju(Rezervacija rezervacija) throws Exception {

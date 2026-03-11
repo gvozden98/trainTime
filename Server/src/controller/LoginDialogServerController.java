@@ -43,7 +43,8 @@ public class LoginDialogServerController {
                     }
 
                     JOptionPane.showMessageDialog(loginDialogServer, "Uspesno logovanje!", "Dobrodosli!", JOptionPane.INFORMATION_MESSAGE);
-                    new ServerskaForma().setVisible(true);
+                    ServerskaFormaController serverskaFormaController = new ServerskaFormaController(new ServerskaForma(), ulogovan);
+                    serverskaFormaController.otvori();
                     loginDialogServer.dispose();
                 } catch (Exception ex) {
                     JOptionPane.showMessageDialog(loginDialogServer, ex.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);

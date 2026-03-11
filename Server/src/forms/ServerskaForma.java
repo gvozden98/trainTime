@@ -4,7 +4,9 @@
  */
 package forms;
 
-import server.Server;
+import java.awt.event.ActionListener;
+import java.util.List;
+import javax.swing.DefaultListModel;
 
 /**
  *
@@ -17,8 +19,10 @@ public class ServerskaForma extends javax.swing.JFrame {
      */
     public ServerskaForma() {
         initComponents();
-        Server server = new Server();
-        server.start();
+        setResizable(false);
+        setLocationRelativeTo(null);
+        setTitle("TrainTime - Server");
+        jList1.setModel(new DefaultListModel<>());
     }
 
     /**
@@ -138,4 +142,33 @@ public class ServerskaForma extends javax.swing.JFrame {
     private javax.swing.JButton odbij;
     private javax.swing.JTextField txtFieldKomentar;
     // End of variables declaration//GEN-END:variables
+
+    public void odobriAddActionListener(ActionListener actionListener) {
+        btnOdobri.addActionListener(actionListener);
+    }
+
+    public void odbijAddActionListener(ActionListener actionListener) {
+        odbij.addActionListener(actionListener);
+    }
+
+    public void postaviRezervacijeUListi(List<String> rezervacije) {
+        DefaultListModel<String> model = (DefaultListModel<String>) jList1.getModel();
+        model.clear();
+
+        for (String rezervacija : rezervacije) {
+            model.addElement(rezervacija);
+        }
+    }
+
+    public int getSelektovaniIndeksRezervacije() {
+        return jList1.getSelectedIndex();
+    }
+
+    public String getKomentar() {
+        return txtFieldKomentar.getText();
+    }
+
+    public void ocistiKomentar() {
+        txtFieldKomentar.setText("");
+    }
 }

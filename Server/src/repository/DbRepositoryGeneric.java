@@ -65,7 +65,7 @@ public class DbRepositoryGeneric implements DbRepository<AbstractDomainObject> {
                 Statement statement = getConnection().createStatement(); ResultSet rs = statement.executeQuery(sql)) {
             List<AbstractDomainObject> lista = param.vratiListu(rs);
             if (lista.isEmpty()) {
-                throw new Exception("Pogresni sifra ili email!");
+                return null;
             }
             return lista.get(0);
         }
